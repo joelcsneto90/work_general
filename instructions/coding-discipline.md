@@ -15,7 +15,8 @@ stack-specific rules. Bias toward caution over speed; for trivial tasks, use jud
 * No new dependency without saying why the existing ones don't cover it.
 * Keep getting data apart from deciding on it. What a component is asked for, it returns whole
   and faithful; what to do with it is decided by whoever owns that decision, not hidden inside
-  the data.
+  the data. Data may offer checks that state a fact about itself, true for any caller; a check
+  named after one caller's choice (should skip, is valid for X) is that decision in the wrong place.
 
 ### 3. Simplicity first — minimum code, nothing speculative
 * No features, options, flexibility or configurability beyond what was asked.
