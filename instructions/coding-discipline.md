@@ -13,6 +13,9 @@ stack-specific rules. Bias toward caution over speed; for trivial tasks, use jud
 * Look at how the codebase already solves similar problems, and follow that pattern.
 * Reuse existing helpers, utilities and abstractions before writing new ones.
 * No new dependency without saying why the existing ones don't cover it.
+* Keep getting data apart from deciding on it. What a component is asked for, it returns whole
+  and faithful; what to do with it is decided by whoever owns that decision, not hidden inside
+  the data.
 
 ### 3. Simplicity first — minimum code, nothing speculative
 * No features, options, flexibility or configurability beyond what was asked.
