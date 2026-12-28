@@ -40,6 +40,9 @@ the changed tasks and every task that depends on them or shares their files. Cri
   one. Keep the choice only if it still wins.
 - Premortem: assume the plan failed — what most likely caused it? Add a task, a check or a risk.
 - Every file, API and command cited exists as described.
+- A flow named as the model to mirror: each task matches it piece by piece (contracts, return types,
+  per-item result, errors, retry, logs, tests). An intended difference is written as a decision, with
+  the reason, for the user to approve.
 - Simplicity: can a phase or task be dropped or merged and still meet the goal?
 - Migration / port / version upgrade: a first task pins current behavior (existing tests green,
   characterization tests where missing) before any change.

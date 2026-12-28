@@ -12,6 +12,12 @@ stack-specific rules. Bias toward caution over speed; for trivial tasks, use jud
 ### 2. Read before writing — the codebase already has an answer
 * Look at how the codebase already solves similar problems, and follow that pattern.
 * Reuse existing helpers, utilities and abstractions before writing new ones.
+* **A named model is a requirement**, in any request: a chat message, a plan, a project rule. When
+  I mention an existing flow as the reference ("like X", "same as X", "mirror X"), open it before
+  coding and follow it in every piece: contracts, return types, per-item result, error handling,
+  retry, logs, tests. Differ only where I explicitly said so. A plan or task detail that merely
+  describes it another way is not that: follow the model and tell me about the mismatch. If the
+  model can't be followed in some piece, stop and ask; never settle it silently.
 * No new dependency without saying why the existing ones don't cover it.
 * Keep getting data apart from deciding on it. What a component is asked for, it returns whole
   and faithful; what to do with it is decided by whoever owns that decision, not hidden inside
@@ -57,6 +63,15 @@ stack-specific rules. Bias toward caution over speed; for trivial tasks, use jud
 * Evidence = fresh check output + the diff. A subagent's or tool's "done" is not evidence.
 * A regression test must fail without the fix (red → green), or it proves nothing.
 * "Requirement met" = checked item by item against the acceptance criteria, not just "tests pass".
+* Work that mirrors a named model isn't done until compared with it piece by piece (section 2).
+  Tests check behavior, not shape, so they don't catch this. Report every difference, or say there
+  is none; one I didn't ask for gets fixed, not just reported.
+* **Review loop, once it works.** Improvements are easier to see in finished code than while writing
+  it. After the checks pass, in any request that changes code, reread the whole diff as if someone
+  else wrote it: (a) request, rules and named model met, item by item; (b) is there a simpler shape
+  — duplication, a type or list too many, a misplaced responsibility, an unclear name? Fix what is
+  within the request, rerun the checks, reread. Stop when a pass finds nothing, at most 3 passes;
+  whatever is left gets reported. Out-of-scope improvements are suggested, not applied.
 
 ### 7. Cheap by construction — fewest round-trips, fewest passes
 * Boundary crossings — any call that costs far more than local work: database, network/HTTP,

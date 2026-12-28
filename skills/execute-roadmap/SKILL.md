@@ -26,6 +26,10 @@ If the tool can't spawn subagents, run every task inline; the rest still applies
      own git worktree, merged back after review. Never two implementers on the same files.
    - Show a short table (task → mode → why) and start; no confirmation unless the pre-scan raised
      a question.
+4. **Named model:** when the roadmap says to mirror an existing flow, that rule outranks the detail
+   of a task. Open the flow and compare it with each task. A task that describes something different,
+   without saying the difference is intended, follows the flow; report the mismatch. If the flow
+   can't be followed in some piece, ask the user; never settle it with a ruling.
 
 ## Per task
 1. Record BASE: `git rev-parse HEAD` in the target repo.
@@ -42,10 +46,13 @@ If the tool can't spawn subagents, run every task inline; the rest still applies
    `NEEDS_CONTEXT: <what>` or `BLOCKED: <why>`. Needs context → supply it, re-dispatch. Blocked →
    change something (context, stronger model, split the task, ruling); never retry unchanged.
 3. **Verify yourself.** The implementer's report is not evidence: read the diff from BASE, run
-   the task's "Done when" check fresh, and tick it item by item.
+   the task's "Done when" check fresh, and tick it item by item. If the roadmap names a flow to
+   mirror, also compare the diff with that flow piece by piece (contracts, return types, per-item
+   result, errors, retry, logs, tests); a difference the user didn't ask for → the task isn't done.
 4. **Review** by someone who didn't write it (a subagent given the diff + task text; the
    project's test/review agent if one exists). In order: (a) spec — does the diff do the task,
-   nothing missing, nothing extra; (b) quality — project rules, layering, tests that assert real
+   nothing missing, nothing extra, and same shape as the flow it mirrors, if any (give the reviewer
+   that flow's files too); (b) quality — project rules, layering, tests that assert real
    behavior; (c) approach — is there a clearly simpler or safer way within the task's scope?
    Simpler means less code and less change, not more abstraction. Treat findings as hypotheses:
    verify each in the code before acting, reject with a reason when wrong or YAGNI, ask the user
@@ -77,8 +84,9 @@ Apply only on the user's yes.
 
 ## Stop and ask only for
 Irreversible or outward-facing actions (push, merge, deploy, shared DB/env, publishing),
-security-sensitive changes, a check still failing after 2 fix attempts, or a plan so wrong that
-any continuation is a guess. Otherwise run through the scope without check-ins.
+security-sensitive changes, a flow to mirror that can't be followed in some piece, a check
+still failing after 2 fix attempts, or a plan so wrong that any continuation is a guess. Otherwise run
+through the scope without check-ins.
 
 ## Commits
 Only if the user asked or the project instructions say so — then one commit per task, never on
@@ -86,5 +94,5 @@ the default branch without consent.
 
 ## Finish
 With 2+ tasks done, one final review of the whole diff from the first BASE (strongest model)
-before reporting. Report: per task done or not, mode, check run and result; rulings; deferred
+before reporting. Fixes made after it are reviewed too: loop until a pass finds nothing, at most 3. Report: per task done or not, mode, check run and result; rulings; deferred
 findings; instruction proposals; next task.
