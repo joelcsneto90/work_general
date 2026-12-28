@@ -1,0 +1,19 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "github.copilot.enable": { "*": true },
+    "github.copilot.editor.enableAutoCompletions": true,
+    "chat.promptFiles": true,
+    "chat.agent.enabled": true,
+    "dotnet.preferCSharpExtension": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.vscode-dotnet-runtime",
+      "ms-dotnettools.csharp",
+      "ms-dotnettools.csdevkit"
+    ]
+  }
+}

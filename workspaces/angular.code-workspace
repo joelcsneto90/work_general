@@ -1,0 +1,17 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "github.copilot.enable": { "*": true },
+    "github.copilot.editor.enableAutoCompletions": true,
+    "chat.promptFiles": true,
+    "chat.agent.enabled": true
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "angular.ng-template"
+    ]
+  }
+}

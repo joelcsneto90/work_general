@@ -17,6 +17,7 @@ Cada peça é independente: instalo tudo ou só o que interessa.
 | `statusline/` | Status line do Claude (`statusline.js`, só Node built-in), preset do Codex (`codex-status-line.json`) e do footer do Copilot CLI (`copilot-footer.json`) |
 | `scripts/install.ps1` | Instalador seletivo |
 | `scripts/vscode-profile.ps1` | Perfis do VS Code por stack (extensões, settings, atalhos, associação de workspace) |
+| `workspaces/` | Exemplo de `.code-workspace` para cada perfil do VS Code |
 
 ### Módulos de instruções
 
@@ -154,6 +155,15 @@ Perfil novo abre uma janela na criação, pois o CLI só instala extensões em p
 Layout específico das views (ex.: arrastar o Claude Code para a barra da direita) é estado de UI e não
 é copiado. A configuração fica em `$DefaultExtensions`, `$DefaultSettings`, `$DefaultKeybindings`
 e `$Profiles` no script.
+
+### Exemplos de workspace
+
+`workspaces/<perfil>.code-workspace` é o ponto de partida de um projeto novo: copie para a pasta do
+projeto, renomeie, ajuste `folders` e associe ao perfil com `-Open`.
+
+O de `dotnet` usa `dotnet.preferCSharpExtension: true`: os projetos carregam só pela extensão C#, sem o
+C# Dev Kit, que não suporta tipos de projeto legados. Com mais de uma `.sln` no workspace, abra a
+desejada com `.NET: Open Solution`; sem isso, a navegação entre arquivos não funciona.
 
 ## Adicionando coisas
 
