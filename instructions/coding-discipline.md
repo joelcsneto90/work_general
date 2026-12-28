@@ -72,6 +72,9 @@ stack-specific rules. Bias toward caution over speed; for trivial tasks, use jud
   — duplication, a type or list too many, a misplaced responsibility, an unclear name? Fix what is
   within the request, rerun the checks, reread. Stop when a pass finds nothing, at most 3 passes;
   whatever is left gets reported. Out-of-scope improvements are suggested, not applied.
+* **Report your own decisions.** At the end, list the choices you made that I didn't ask for or that
+  weren't written anywhere (contract shape, new type, error policy, naming that changes meaning),
+  each with its reason in one line. None → say so.
 
 ### 7. Cheap by construction — fewest round-trips, fewest passes
 * Boundary crossings — any call that costs far more than local work: database, network/HTTP,
